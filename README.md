@@ -15,6 +15,46 @@ Aplicação web pessoal que reúne biblioteca, garagem, finanças, estudos e pro
 
 Também permite exportar backup em JSON, registros em CSV e notas em Markdown.
 
+## Telas
+
+*Capturas com dados de exemplo.*
+
+### Dashboard
+
+![Dashboard](docs/telas/dashboard.png)
+
+### Livros
+
+![Livros](docs/telas/livros.png)
+
+### Mangás
+
+![Mangás](docs/telas/mangas.png)
+
+### Minha Garagem
+
+![Minha Garagem](docs/telas/garagem.png)
+
+### Finanças Pessoais
+
+![Finanças Pessoais](docs/telas/financas.png)
+
+### Tarefas
+
+![Tarefas](docs/telas/tarefas.png)
+
+### Cursos
+
+![Cursos](docs/telas/cursos.png)
+
+### Estatísticas
+
+![Estatísticas](docs/telas/estatisticas.png)
+
+### Celular
+
+<img src="docs/telas/celular.png" alt="Dashboard no celular" width="320">
+
 ## Tecnologias
 
 - React 18, TypeScript e Vite
