@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.sqlite
+*.sqlite.tmp
+.env*
+!.env.example
+node_modules
+dist
+data
+.test-tmp
