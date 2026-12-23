@@ -1,33 +1,78 @@
-# NEXUS | Personal Hub (Fases 1 a 3)
-Requer Node.js 18 ou superior.
+# NEXUS | Personal Hub
 
-    npm install
-    npm run dev                   # inicia o banco SQLite e o app (http://localhost:5173)
-    npm run dev -- --host 0.0.0.0 # o mesmo, acessível na rede local
-    npm test                      # testa gravação e migração no SQLite
-    npm run build && npm start    # versão compilada (porta 4173)
+Aplicação web pessoal que reúne biblioteca, garagem, finanças, estudos e produtividade em um só lugar. Os dados ficam em um banco SQLite no seu próprio computador e podem ser acessados por outros aparelhos da rede local.
 
-O app não pede chave: quem está na rede local vê e edita os mesmos dados. Para migrar dados antigos do navegador, abra o app uma vez no mesmo navegador e endereço que você usava antes.
+## Funcionalidades
 
-## Deixar sempre ligado (Windows)
-1. Dê dois cliques em `iniciar.bat` e permita o Node.js apenas em redes privadas.
-2. Aperte Win + R, digite `shell:startup` e coloque ali um atalho para o `iniciar.bat`.
-3. Acesse pelos outros aparelhos em `http://IP-DO-COMPUTADOR:4173`. Reserve esse IP no roteador para ele não mudar.
+| Área | Módulos |
+|---|---|
+| Principal | Dashboard, Calendário, Tarefas, Metas |
+| Biblioteca | Livros, Mangás, Animes |
+| Pessoal | Minha Garagem, Finanças Pessoais |
+| Conhecimento | Cursos, Knowledge Base, Quick Notes |
+| Análise | Estatísticas |
+| Sistema | Configurações, temas e backup |
 
-Os dados ficam em `data/nexus.sqlite`. Não exponha a porta na internet: não há senha.
+Também permite exportar backup em JSON, registros em CSV e notas em Markdown.
 
-## Como testar
-1. Salve seu nome em Configurações e recarregue: ele continua no Dashboard.
-2. Troque o tema, recolha um grupo do menu e recarregue.
-3. Exporte o backup, mude o nome e importe o arquivo.
-4. Reduza a janela e use o botão de menu.
+## Tecnologias
 
-5. Cadastre um anime e use +1 episódio até o total: o botão é desativado.
-6. Em um mangá, altere volumes e capítulos: os progressos são independentes.
+- React 18, TypeScript e Vite
+- Tailwind CSS, Lucide, Recharts e Motion
+- Servidor HTTP em Node.js
+- SQLite via [sql.js](https://github.com/sql-js/sql.js)
 
-7. Registre dois abastecimentos com tanque cheio e confira o consumo médio.
-8. Ligue uma peça a uma manutenção: o gasto não é somado duas vezes.
+## Como executar
 
-## Limitações
-- Cada coleção é gravada inteira: se dois dispositivos editarem ao mesmo tempo, vale a última gravação.
-- A rede local usa HTTP, sem criptografia. Use apenas em rede confiável e não exponha na internet.
+Requer [Node.js](https://nodejs.org) 18 ou superior.
+
+```bash
+git clone https://github.com/juaogmarinho/Nexus-Claude.git
+cd Nexus-Claude
+npm install
+npm run dev
+```
+
+Abra `http://localhost:5173`.
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Inicia o banco e o app em modo de desenvolvimento |
+| `npm run build` | Verifica os tipos e compila o projeto |
+| `npm start` | Serve a versão compilada na porta 4173 |
+| `npm test` | Testa a gravação e a migração no SQLite |
+
+## Uso na rede local
+
+```bash
+npm run build
+npm start
+```
+
+Nos outros aparelhos, acesse `http://IP-DO-COMPUTADOR:4173`.
+
+No Windows, o arquivo `iniciar.bat` instala, compila e inicia o app. Para abrir junto com o sistema, coloque um atalho dele na pasta `shell:startup`.
+
+> [!WARNING]
+> O app **não tem autenticação**. Qualquer pessoa na mesma rede pode ver, alterar e apagar os dados. Use apenas em uma rede confiável e nunca exponha a porta na internet.
+
+## Dados e backup
+
+O banco é criado em `data/nexus.sqlite`. A pasta `data/` está no `.gitignore` e **não deve ser enviada ao GitHub**.
+
+Cada coleção é gravada por inteiro. Se dois aparelhos editarem ao mesmo tempo, vale a última gravação.
+
+## Estrutura
+
+```
+src/        interface e módulos
+server/     API e arquivos estáticos
+database/   esquema SQL
+scripts/    inicialização em desenvolvimento
+tests/      teste do banco
+```
+
+## Próximos passos
+
+- Autenticação por usuário
+- Controle de edições simultâneas
