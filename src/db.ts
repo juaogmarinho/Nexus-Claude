@@ -19,7 +19,7 @@ export interface Settings {
   largerText: boolean
   sidebarWidth: number
 }
-export const defaults: Settings = { name: '', theme: 'dark', collapsed: [], accent: 'violet', customColor: '#8b5cf6', density: 'balanced', radius: 16, fontScale: 100, reducedMotion: false, highContrast: false, largerText: false, sidebarWidth: 248 }
+export const defaults: Settings = { name: '', theme: 'light', collapsed: [], accent: 'violet', customColor: '#8b5cf6', density: 'balanced', radius: 16, fontScale: 100, reducedMotion: false, highContrast: false, largerText: false, sidebarWidth: 248 }
 
 const openIndexedDb = (name: string, storeName: string) => new Promise<IDBDatabase>((resolve, reject) => {
   const request = indexedDB.open(name, 1)

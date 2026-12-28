@@ -3,13 +3,22 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "main": "electron/main.mjs",
+"build": {
+  "appId": "com.nexus.hub",
+  "productName": "NEXUS",
+  "directories": { "output": "release" },
+  "files": ["electron/**", "server/**", "database/**", "dist/**", "package.json"]
+},
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "server:dev": "node server/index.mjs --api-only --port 8787",
     "build": "tsc --noEmit && vite build",
     "start": "node server/index.mjs",
     "preview": "vite preview",
-    "test": "node --test tests/server.test.mjs"
+    "test": "node --test tests/server.test.mjs",
+    "desktop": "npm run build && electron .",
+    "instalador": "npm run build && electron-builder --win"
   },
   "dependencies": {
     "lucide-react": "0.462.0",
@@ -26,6 +35,8 @@
     "@types/sql.js": "^1.16.1",
     "@vitejs/plugin-react": "4.3.4",
     "autoprefixer": "10.4.20",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "postcss": "8.4.49",
     "tailwindcss": "3.4.17",
     "typescript": "5.6.3",

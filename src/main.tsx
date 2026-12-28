@@ -117,13 +117,13 @@ document.documentElement.style.setProperty('--nexus-font-scale', String(s.larger
       <div className="relative min-h-screen overflow-x-hidden md:flex">
         <Aurora className="pointer-events-none fixed inset-x-0 top-0 z-0 h-64 opacity-30" colorStops={["#1e1b4b", "#7c3aed", "#c4b5fd"]} amplitude={0.45} blend={0.35} speed={0.35} opacity={0.16} mouseInteraction={false} />
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-panel/90 px-4 backdrop-blur-xl md:hidden">
-          <strong className="flex items-center gap-2 tracking-[.16em]"><span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-400 to-violet-700 text-xs text-white shadow-lg shadow-violet-900/20">N</span>NEXUS</strong>
+          <strong className="flex items-center gap-2 tracking-[.16em]"><img src="/icon.svg" alt="" className="h-7 w-7" />NEXUS</strong>
           <button className="btn" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><Menu size={18} /></button>
         </header>
         {menu && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={() => setMenu(false)} />}
         <aside className={`sidebar-scroll fixed inset-y-0 left-0 z-40 w-[248px] shrink-0 overflow-y-auto border-r border-line bg-panel p-3 shadow-2xl shadow-black/10 transition-[width,transform] duration-200 md:sticky md:top-0 md:h-screen md:translate-x-0 ${menu ? '' : '-translate-x-full'} ${mini ? 'md:w-[72px]' : 'md:w-[248px]'}`}>
           <div className={`mb-6 flex h-10 items-center gap-2 px-1 ${mini ? 'md:flex-col md:h-auto md:gap-2' : ''}`}>
-            <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-violet-300/20 bg-gradient-to-br from-violet-400 via-violet-600 to-violet-900 text-[15px] font-bold text-white shadow-lg shadow-violet-950/20">N</span>
+            <img src="/icon.svg" alt="" className="h-9 w-9 shrink-0" />
             <div className={`mr-auto ${mini ? 'md:hidden' : ''}`}><strong className="block text-sm tracking-[.18em]">NEXUS</strong><span className="block text-[10px] text-muted">Personal Hub</span></div>
             <button className="btn !p-2" title="Buscar (Ctrl+K)" aria-label="Busca global" onClick={() => setSearchOpen(true)}><Search size={15}/></button>
             <button className="btn !p-2" aria-label="Alternar tema" title="Alternar tema" onClick={() => update({...s,theme:s.theme==='light'?'dark':'light',accent:s.accent}, s.theme==='light'?'Tema escuro aplicado':'Tema claro aplicado')}>{s.theme==='light'?<Moon size={15}/>:<Sun size={15}/>}</button>

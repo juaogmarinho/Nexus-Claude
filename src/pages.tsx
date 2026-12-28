@@ -57,7 +57,7 @@ export function Config({ s, update }: { s: Settings; update: (n: Settings, ok?: 
   const accentOptions:[Settings['accent'],string][]=[['violet','#8b5cf6'],['blue','#3b82f6'],['green','#22c55e'],['red','#ef4444'],['orange','#f97316'],['pink','#ec4899'],['cyan','#06b6d4'],['yellow','#eab308']]
   const applyAppearance=()=>update(draft,'Aparência aplicada')
   const discardAppearance=()=>setDraft(s)
-  const restoreAppearance=()=>setDraft({...draft,theme:'dark',accent:'violet',customColor:'#8b5cf6',density:'balanced',radius:16,fontScale:100,reducedMotion:false,highContrast:false,largerText:false,sidebarWidth:248})
+  const restoreAppearance=()=>setDraft({...draft,theme:'light',accent:'violet',customColor:'#8b5cf6',density:'balanced',radius:16,fontScale:100,reducedMotion:false,highContrast:false,largerText:false,sidebarWidth:248})
 
   return <div className="space-y-5">
     <Title>Configurações</Title>

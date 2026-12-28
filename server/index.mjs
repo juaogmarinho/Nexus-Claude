@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import initSqlJs from 'sql.js'
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)))
-const dataDirectory = join(root, 'data')
+const dataDirectory = process.env.NEXUS_DATA_DIR || join(root, 'data')
 const databasePath = join(dataDirectory, 'nexus.sqlite')
 const distDirectory = join(root, 'dist')
 const schema = readFileSync(join(root, 'database', 'schema.sql'), 'utf8')
